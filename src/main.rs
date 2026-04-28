@@ -15,7 +15,20 @@ const SAVE_INTERVAL_SECS: u64 = 10;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let listener = TcpListener::bind("127.0.0.1:6969").await?;
+    // Retry bind on transient failures (e.g. port still releasing during dev restarts).
+    let mut listener = None;
+    for _ in 0..5 {
+        match TcpListener::bind("127.0.0.1:6969").await {
+            Ok(l) => {
+                listener = Some(l);
+                break;
+            }
+            Err(_) => {
+                tokio::time::sleep(Duration::from_millis(500)).await;
+            }
+        }
+    }
+    let listener = listener.expect("failed to bind after retries");
     println!("Server is running on port 6969");
 
     let storage = match File::open(DB_PATH) {
