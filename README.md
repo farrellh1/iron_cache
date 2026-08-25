@@ -1,3 +1,5 @@
+
+
 # IronCache - A Redis-like In-Memory Database
 
 IronCache is a learning project to build a Redis-like in-memory, persistent key-value store from scratch in Rust. It features a concurrent TCP server built with Tokio that can handle multiple clients simultaneously.
@@ -34,7 +36,7 @@ This project is built to explore concepts in network programming, concurrency, d
 3.  **Run the Server**:
     ```bash
     # Run the compiled binary
-    ./target/release/iron-cache
+    ./target/release/iron_cache
     # The server will start and print:
     # Server is running on port 6969
     ```
